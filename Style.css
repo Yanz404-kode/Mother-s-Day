@@ -1,0 +1,418 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+/* =================================
+   1. GLOBAL SETTINGS
+================================= */
+
+:root {
+    --black: #080808;
+    --dark-gold: #211a0e;
+    --gold: #c5a45e;
+    --light-gold: #ead9ad;
+    --text: #c8c1b5;
+    --muted: #888888;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--light-gold);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* =================================
+   2. PAGE LAYOUT
+================================= */
+
+.page {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 45px 24px;
+    text-align: center;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.page::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+
+    border: 1px solid rgba(197,164,94,0.18);
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+.page::after {
+    content: "";
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(197,164,94,0.09),
+        transparent 70%
+    );
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* =================================
+   3. TYPOGRAPHY
+================================= */
+
+.content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    animation: appear 1.2s ease both;
+}
+
+.subtitle {
+    display: block;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 5px;
+
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 12vw, 82px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: 2px;
+
+    color: var(--light-gold);
+    margin-bottom: 20px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+    margin-bottom: 38px;
+}
+
+/* =================================
+   4. LUXURY BUTTON
+================================= */
+
+.luxury-button {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 200px;
+    padding: 16px 25px;
+
+    background: linear-gradient(
+        135deg,
+        #29200f,
+        #100e09
+    ) !important;
+
+    color: var(--light-gold) !important;
+
+    border: 1px solid var(--gold) !important;
+    border-radius: 2px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+
+    text-decoration: none !important;
+    cursor: pointer;
+
+    position: relative;
+    z-index: 10;
+
+    transition: all 0.35s ease;
+}
+
+.luxury-button:hover {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 25px rgba(197,164,94,0.25);
+}
+
+.luxury-button:active {
+    transform: scale(0.96);
+}
+
+.luxury-button span {
+    color: inherit;
+    font-size: 15px;
+}
+
+/* =================================
+   5. LETTER PAGE
+================================= */
+
+.letter-page {
+    justify-content: center;
+}
+
+.letter-card {
+    width: 100%;
+    max-width: 550px;
+
+    padding: 35px 28px;
+
+    text-align: left;
+
+    background: rgba(255,255,255,0.025);
+
+    border: 1px solid rgba(197,164,94,0.35);
+
+    position: relative;
+    z-index: 2;
+
+    animation: appear 1s ease both;
+}
+
+.letter-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 500;
+
+    color: var(--light-gold);
+
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.letter-card p {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 2.1;
+
+    margin-bottom: 18px;
+}
+
+.letter-card .signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-style: italic;
+
+    color: var(--gold);
+    text-align: right;
+
+    margin-top: 25px;
+}
+
+.letter-page > .luxury-button {
+    margin-top: 28px;
+}
+
+/* =================================
+   6. FINAL PAGE
+================================= */
+
+.final-page {
+    justify-content: center;
+}
+
+.final-page h1 {
+    font-size: clamp(45px, 11vw, 75px);
+}
+
+.final-page p {
+    max-width: 360px;
+    margin: 15px auto;
+
+    color: var(--text);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.final-signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-style: italic;
+
+    color: #aaa;
+
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* BALYA DI TENGAH HALAMAN 3 */
+
+.final-page .signature {
+    display: block;
+    width: 100%;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-style: italic;
+
+    color: var(--gold);
+
+    text-align: center !important;
+
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+.final-page .luxury-button {
+    margin-top: 30px;
+}
+
+/* =================================
+   7. GOLD PARTICLES
+================================= */
+
+.gold-particles {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+    background: var(--gold);
+
+    opacity: 0.5;
+
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.2;
+    }
+
+    50% {
+        transform: translateY(-25px);
+        opacity: 0.8;
+    }
+}
+
+/* =================================
+   8. FOOTER
+================================= */
+
+footer {
+    position: absolute;
+
+    bottom: 22px;
+    left: 0;
+
+    width: 100%;
+
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    z-index: 2;
+}
+
+/* =================================
+   9. PAGE ANIMATION
+================================= */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   10. MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+
+    .page {
+        padding: 35px 22px;
+    }
+
+    .letter-card {
+        padding: 28px 20px;
+    }
+
+    .letter-card h2 {
+        font-size: 34px;
+    }
+
+    .letter-card p {
+        font-size: 12px;
+    }
+
+    .luxury-button {
+        min-width: 180px;
+        padding: 15px 22px;
+        font-size: 9px;
+    }
+
+    .final-page .signature {
+        font-size: 32px;
+    }
+}
+
+/* =================================
+   11. REDUCE MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
